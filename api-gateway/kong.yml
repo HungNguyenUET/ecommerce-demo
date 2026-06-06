@@ -1,0 +1,74 @@
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: auth-service
+    url: http://auth-service:8081
+    routes:
+      - name: auth-routes
+        paths:
+          - /api/auth
+        strip_path: false
+
+  - name: user-service
+    url: http://user-service:8082
+    routes:
+      - name: user-routes
+        paths:
+          - /api/users
+        strip_path: false
+
+  - name: product-service
+    url: http://product-service:8083
+    routes:
+      - name: product-routes
+        paths:
+          - /api/products
+          - /api/categories
+        strip_path: false
+
+  - name: cart-service
+    url: http://cart-service:8084
+    routes:
+      - name: cart-routes
+        paths:
+          - /api/cart
+        strip_path: false
+
+  - name: order-service
+    url: http://order-service:8085
+    routes:
+      - name: order-routes
+        paths:
+          - /api/orders
+        strip_path: false
+
+  - name: payment-service
+    url: http://payment-service:8086
+    routes:
+      - name: payment-routes
+        paths:
+          - /api/payments
+        strip_path: false
+
+plugins:
+  - name: cors
+    config:
+      origins:
+        - "*"
+      methods:
+        - GET
+        - POST
+        - PUT
+        - PATCH
+        - DELETE
+        - OPTIONS
+      headers:
+        - Authorization
+        - Content-Type
+      max_age: 3600
+
+  - name: rate-limiting
+    config:
+      minute: 100
+      policy: local
